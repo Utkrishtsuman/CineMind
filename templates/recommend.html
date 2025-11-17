@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>CineMind Recommendations</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <h2>🎥 Recommendations for User {{ user_id }}</h2>
+    <table>
+      <tr><th>Rank</th><th>Movie</th><th>Predicted Rating</th></tr>
+      {% for movieId, title, score in movies %}
+        <tr>
+          <td>{{ loop.index }}</td>
+          <td>{{ title }}</td>
+          <td>{{ "%.2f"|format(score) }}</td>
+        </tr>
+      {% endfor %}
+    </table>
+    <a href="/" class="btn">🔙 Back</a>
+  </div>
+</body>
+</html>
