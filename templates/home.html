@@ -1,21 +1,10 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <title>CineMind — AI Movie Recommender</title>
-  <link rel="stylesheet" href="/static/style.css">
-</head>
-<body>
-  <div class="container">
-    <h1>🎬 CineMind</h1>
-    <p>AI-powered personalized movie recommendations</p>
-    <form action="/recommend" method="post">
-      <label for="user_id">Enter User ID:</label>
-      <input type="number" id="user_id" name="user_id" required>
-      <label for="top_n">How many movies?</label>
-      <input type="number" id="top_n" name="top_n" value="10" min="1" max="20">
-      <button type="submit">Get Recommendations</button>
-    </form>
-  </div>
-</body>
-</html>
+<h1>CineMind</h1>
+<p>AI-Powered Movie Recommender</p>
+
+<form action="/recommend" method="post">
+    <input type="number" name="user_id" placeholder="Enter User ID" required>
+    <input type="number" name="top_n" value="10">
+    <button type="submit">Get Recommendations</button>
+</form>
+
+<a href="/rate">Start New User Rating</a>

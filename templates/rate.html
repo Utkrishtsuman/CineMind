@@ -1,0 +1,24 @@
+<h1>Rate These Movies</h1>
+
+<p>Your User ID: <b>{{ new_user_id }}</b></p>
+
+<form action="/submit_ratings" method="post">
+
+
+    
+    <input type="hidden" name="user_id" value="{{ new_user_id }}">
+
+    {% for movie in movies %}
+        <p><b>{{ movie[1] }}</b></p>
+        <select name="movie_{{ movie[0] }}">
+            <option value="1">⭐ 1</option>
+            <option value="2">⭐ 2</option>
+            <option value="3">⭐ 3</option>
+            <option value="4">⭐ 4</option>
+            <option value="5">⭐ 5</option>
+        </select>
+        <hr>
+    {% endfor %}
+
+    <button type="submit">Submit Ratings</button>
+</form>

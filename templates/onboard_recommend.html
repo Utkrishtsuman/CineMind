@@ -1,0 +1,14 @@
+<h1>Top Recommendations for User {{ user_id }}</h1>
+
+<table border="1" cellpadding="6">
+<tr><th>#</th><th>Movie</th><th>Genres</th><th>Score</th></tr>
+
+{% for movieId, title, genres, score in movies %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ title }}</td>
+    <td>{{ genres }}</td>
+    <td>{{ "%.2f"|format(score) }}</td>
+</tr>
+{% endfor %}
+</table>
